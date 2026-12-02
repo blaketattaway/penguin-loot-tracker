@@ -21,6 +21,8 @@ import { useTranslation } from "react-i18next";
 
 import Logo from "../../../assets/penguin-logo.webp";
 
+import SeasonalLogo from "../../seasonal/SeasonalLogo";
+
 /**
  * In-app welcome / about surface for the Penguin Brotherhood guild. Not a
  * public marketing page: it introduces the tracker to guild members and routes
@@ -125,12 +127,14 @@ const Welcome = () => {
                 pointerEvents: "none",
               }}
             />
-            <Image
-              src={Logo}
-              alt="Penguin Loot Tracker"
-              w={{ base: 160, sm: 200, md: 232 }}
-              style={{ position: "relative", zIndex: 1 }}
-            />
+            <SeasonalLogo>
+              <Image
+                src={Logo}
+                alt="Penguin Loot Tracker"
+                w={{ base: 160, sm: 200, md: 232 }}
+                style={{ position: "relative", zIndex: 1 }}
+              />
+            </SeasonalLogo>
           </Box>
         </Grid.Col>
       </Grid>

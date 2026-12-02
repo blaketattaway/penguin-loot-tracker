@@ -12,6 +12,10 @@
     "english": "English",
     "spanish": "Español"
   },
+  "seasonal": {
+    "effectsOn": "Efectos de temporada activados. Apagarlos",
+    "effectsOff": "Efectos de temporada apagados. Encenderlos"
+  },
   "nav": {
     "welcome": "Inicio",
     "statistics": "Estadísticas",

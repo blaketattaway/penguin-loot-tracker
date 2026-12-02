@@ -1,0 +1,255 @@
+/* Seasonal easter eggs — the accessory on the logo and the ambience layer.
+   Builds on the global tokens (--ease-out) and follows the same reduced-motion
+   contract as the rest of the app: keep what is still, drop what moves. */
+
+/* ---- Logo accessory ----------------------------------------------------- */
+
+/* Shrink-wraps whatever logo it is given (Avatar or Image) so the accessory can
+   be sized in percentages of the logo itself. The same CSS then works for the
+   40px navbar avatar and the responsive 160–232px welcome mark. */
+.logoWrap {
+  position: relative;
+  display: inline-block;
+  line-height: 0;
+  flex: 0 0 auto;
+  max-width: 100%;
+}
+
+.accessory {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
+}
+
+/* Each event places its own accessory. Percentages are of the logo's box. */
+
+/* The hat sits on the penguin's head, which the emblem puts at top centre: its
+   brim (x 4–44 of the 64-wide drawing, centre at 37%) is aligned to the logo's
+   middle, then tilted a touch so it reads as worn rather than stamped. Shallow
+   enough that on the 40px navbar avatar, 10px below the top of the 60px mobile
+   header, the pompom stays inside the header. */
+.accessory[data-event="winterVeil"] {
+  width: 56%;
+  top: -21%;
+  left: 29%;
+  transform: rotate(9deg);
+  transform-origin: 37% 85%;
+}
+
+/* The pumpkin sits at the penguin's feet, bottom right, half outside the ring,
+   like a lantern left on the floor. Its own candle glow replaces the shadow. */
+.accessory[data-event="hallowsEnd"] {
+  width: 50%;
+  bottom: -14%;
+  right: -22%;
+  transform: rotate(-5deg);
+  filter: drop-shadow(0 0 6px rgba(232, 116, 30, 0.55));
+}
+
+/* The ears stand on top of the head, centred. Kept short enough that on the
+   40px navbar avatar they rise 11px, which still fits above it in the 60px
+   mobile header. */
+.accessory[data-event="noblegarden"] {
+  width: 58%;
+  top: -27%;
+  left: 21%;
+}
+
+/* A painted egg tucked behind a small element (the navbar badge): the one
+   "find it" touch of Noblegarden. */
+.eggHost {
+  position: relative;
+  display: inline-flex;
+}
+
+.hiddenEgg {
+  position: absolute;
+  z-index: -1;
+  width: 15px;
+  top: -11px;
+  right: -8px;
+  transform: rotate(16deg);
+  pointer-events: none;
+}
+
+/* ---- String lights (Winter Veil) ---------------------------------------- */
+
+/* Hung along the top edge of the navbar and the mobile header. Still by
+   default; with motion allowed the bulbs breathe very slowly, 5s and low
+   amplitude, the same register as the party gate's glow. A blink would be a
+   loop beside the navigation, which is looked at dozens of times a night. */
+.lights {
+  position: absolute;
+  top: 0;
+  left: 10px;
+  right: 10px;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 4px;
+  border-top: 1px solid var(--mantine-color-dark-4);
+  pointer-events: none;
+}
+
+.bulb {
+  width: 7px;
+  height: 10px;
+  margin-top: 1px;
+  border-radius: 0 0 4px 4px;
+  background: var(--bulb);
+  box-shadow: 0 0 6px 1px color-mix(in srgb, var(--bulb) 60%, transparent);
+}
+
+.lightsLive .bulb {
+  animation: plt-bulb-breathe 5s ease-in-out infinite alternate;
+}
+
+@keyframes plt-bulb-breathe {
+  from {
+    opacity: 0.72;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---- Ambience layer ----------------------------------------------------- */
+
+/* Behind everything: a negative z-index in the root stacking context paints
+   above the body background and below every in-flow surface, so flakes drift
+   in the gaps between cards and never over the loot table itself. Fixed, so the
+   Mantine navbar (z-index 100, opaque) hides it too. */
+.ambience {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.flake {
+  position: absolute;
+  top: -12px;
+  border-radius: 50%;
+  background: #ffffff;
+  animation-name: plt-snow-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+/* Slow fall with a gentle sideways drift. Only transform animates. */
+@keyframes plt-snow-fall {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(18px, 55vh, 0);
+  }
+  100% {
+    transform: translate3d(-10px, 110vh, 0);
+  }
+}
+
+/* ---- Bats (Hallow's End) ------------------------------------------------ */
+
+/* Each bat crosses the whole viewport once per loop, drifting up and down a
+   little, and flaps on an inner element so the two motions don't fight over
+   one transform. Slow: a crossing takes 20–40s. */
+.bat {
+  position: absolute;
+  left: -90px;
+  animation-name: plt-bat-fly;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.bat svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform-origin: 50% 40%;
+  animation: plt-bat-flap 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes plt-bat-fly {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  25% {
+    transform: translate3d(25vw, -28px, 0);
+  }
+  50% {
+    transform: translate3d(50vw, 12px, 0);
+  }
+  75% {
+    transform: translate3d(75vw, -22px, 0);
+  }
+  100% {
+    transform: translate3d(calc(100vw + 180px), 6px, 0);
+  }
+}
+
+@keyframes plt-bat-flap {
+  from {
+    transform: scaleY(0.78);
+  }
+  to {
+    transform: scaleY(1.1);
+  }
+}
+
+/* ---- Ground --------------------------------------------------------------- */
+
+/* Still decoration at the bottom-right of the viewport on the moment surfaces:
+   Hallow's End's lanterns, Noblegarden's nest. Behind everything like the
+   ambience, but not all movement, so it survives prefers-reduced-motion. */
+.ground {
+  position: fixed;
+  right: 20px;
+  bottom: 14px;
+  z-index: -1;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.ground svg {
+  display: block;
+}
+
+.ground[data-event="hallowsEnd"] svg {
+  filter: drop-shadow(0 0 12px rgba(232, 116, 30, 0.45));
+}
+
+.ground[data-event="noblegarden"] svg {
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45));
+}
+
+/* Eggs lean on each other in the nest. */
+.ground[data-event="noblegarden"] svg:nth-child(1) {
+  transform: rotate(-14deg);
+}
+.ground[data-event="noblegarden"] svg:nth-child(3) {
+  transform: rotate(12deg);
+}
+
+/* ---- Reduced motion ----------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  /* The accessory stays (it does not move). The ambience is all movement, so it
+     goes. The JS side makes the same call; this is the belt to its braces. */
+  .ambience {
+    display: none;
+  }
+  .lightsLive .bulb {
+    animation: none;
+  }
+  .bat,
+  .bat svg {
+    animation: none;
+  }
+}

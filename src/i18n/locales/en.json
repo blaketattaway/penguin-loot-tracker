@@ -12,6 +12,10 @@
     "english": "English",
     "spanish": "Español"
   },
+  "seasonal": {
+    "effectsOn": "Seasonal effects are on. Turn them off",
+    "effectsOff": "Seasonal effects are off. Turn them on"
+  },
   "nav": {
     "welcome": "Welcome",
     "statistics": "Statistics",

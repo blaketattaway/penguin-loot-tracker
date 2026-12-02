@@ -18,6 +18,7 @@ import Logo from "../../../assets/penguin-logo.webp";
 
 import { useLoginMutation } from "../../../hooks/endpoints";
 import useAuth from "../../../hooks/useAuth";
+import SeasonalLogo from "../../seasonal/SeasonalLogo";
 
 interface LoginModalProps {
   onClose: () => void;
@@ -52,7 +53,11 @@ const LoginModal = ({ onClose }: LoginModalProps) => {
       {/* Branded access header: logo in a torch-gold ring + focused message */}
       <Stack gap="lg" pb={4}>
         <Stack gap="sm" align="center" ta="center">
+          {/* The modal header is sticky and painted over the body. The halo
+              rises 16px above the mark and a seasonal accessory up to 17px, so
+              without this headroom both get cut off at the top. */}
           <Box
+            mt="lg"
             style={{
               position: "relative",
               display: "flex",
@@ -63,8 +68,9 @@ const LoginModal = ({ onClose }: LoginModalProps) => {
               aria-hidden
               style={{
                 position: "absolute",
-                inset: 0,
-                margin: "auto",
+                // Centred explicitly; see PartyGate for why inset+margin fails.
+                top: "calc(50% - 48px)",
+                left: "calc(50% - 48px)",
                 width: 96,
                 height: 96,
                 borderRadius: "50%",
@@ -73,12 +79,14 @@ const LoginModal = ({ onClose }: LoginModalProps) => {
                 pointerEvents: "none",
               }}
             />
-            <Image
-              src={Logo}
-              alt="Penguin Loot Tracker"
-              w={64}
-              style={{ position: "relative", zIndex: 1 }}
-            />
+            <SeasonalLogo>
+              <Image
+                src={Logo}
+                alt="Penguin Loot Tracker"
+                w={64}
+                style={{ position: "relative", zIndex: 1 }}
+              />
+            </SeasonalLogo>
           </Box>
           <Title order={3} fw={800} fz={22}>
             {t("login.title")}
