@@ -15,6 +15,7 @@ import "./theme/global.css";
 
 import { AuthProvider } from "./context/AuthContext";
 import { PartyAccessProvider } from "./context/PartyAccessContext";
+import { SeasonalProvider } from "./context/SeasonalContext";
 
 const queryClient = new QueryClient();
 
@@ -25,7 +26,9 @@ createRoot(document.getElementById("root")!).render(
         <AuthProvider>
           <PartyAccessProvider>
             <ThemeProvider>
-              <App />
+              <SeasonalProvider>
+                <App />
+              </SeasonalProvider>
             </ThemeProvider>
           </PartyAccessProvider>
         </AuthProvider>

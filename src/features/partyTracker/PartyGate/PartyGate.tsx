@@ -23,6 +23,7 @@ import {
   usePartyUnlockMutation,
 } from "../../../hooks/endpoints";
 import usePartyAccess from "../../../hooks/usePartyAccess";
+import SeasonalLogo from "../../seasonal/SeasonalLogo";
 
 import styles from "../party.module.css";
 
@@ -77,8 +78,11 @@ const PartyGate = () => {
             className={styles.gateGlow}
             style={{
               position: "absolute",
-              inset: 0,
-              margin: "auto",
+              // Centred explicitly: `inset: 0; margin: auto` cannot centre a box
+              // wider than its container (the browser pins it to the left edge
+              // instead), which left the halo 27px to the right of the mark.
+              top: "calc(50% - 75px)",
+              left: "calc(50% - 75px)",
               width: 150,
               height: 150,
               borderRadius: "50%",
@@ -88,12 +92,14 @@ const PartyGate = () => {
               pointerEvents: "none",
             }}
           />
-          <Image
-            src={Logo}
-            alt=""
-            w={96}
-            style={{ position: "relative", zIndex: 1 }}
-          />
+          <SeasonalLogo>
+            <Image
+              src={Logo}
+              alt=""
+              w={96}
+              style={{ position: "relative", zIndex: 1 }}
+            />
+          </SeasonalLogo>
         </Box>
 
         <Stack gap="xs" align="center">
